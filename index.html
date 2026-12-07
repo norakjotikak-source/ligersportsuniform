@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#002868">
+  <title>AUPP Liger Sports Uniform</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">AUPP <span>LIGER</span> UNIFORMS</a>
+    <nav class="header-actions">
+      <a href="#shop">Shop</a>
+      <button class="cart-button" id="openCart" type="button">Cart <span id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">OFFICIAL SCHOOL UNIFORMS</p>
+        <h1>Ready for the<br><span>next season.</span></h1>
+        <p>Shop your Liger uniforms in one place. Choose your size, personalize your uniform, and place your order online.</p>
+        <a class="btn btn-light" href="#shop">Shop uniforms</a>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <div class="hero-circle">L</div>
+        <p>AU PP<br> LIGER ATHLETICS</p>
+      </div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2>Shop uniforms</h2>
+        </div>
+        <p class="section-note">Select a size and enter the name to be printed before adding an item to your cart.</p>
+      </div>
+      <div id="statusMessage" class="status-message" role="status">Loading uniforms...</div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section class="help-strip">
+      <div><p class="eyebrow">NEED HELP?</p><h2>Find your fit. Get game-ready.</h2></div>
+      <p>Check the available sizes on each product before adding it to your cart. Review all personalization details before placing your order.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>AUPP Liger Sports Uniform</span>
+    <span>Official school uniform store</span>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header">
+      <div><p class="eyebrow">YOUR SELECTION</p><h2>Your cart</h2></div>
+      <button class="icon-button" id="closeCart" aria-label="Close cart" type="button">×</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="total-line"><span>Subtotal</span><strong id="cartTotal">$0.00</strong></div>
+      <p class="muted small">Delivery fees, if applicable, are not included.</p>
+      <button class="btn btn-primary full-width" id="checkoutButton" type="button">Continue to checkout</button>
+    </div>
+  </aside>
+
+  <section class="checkout-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true">
+    <div class="checkout-card">
+      <div class="drawer-header">
+        <div><p class="eyebrow">ALMOST THERE</p><h2 id="checkoutTitle">Your details</h2></div>
+        <button class="icon-button" id="closeCheckout" aria-label="Close checkout" type="button">×</button>
+      </div>
+      <p class="muted">Enter your contact information. Your uniform sizes and printed names are already included with each item.</p>
+      <form id="checkoutForm">
+        <label>Full name
+          <input name="full_name" autocomplete="name" required maxlength="120" placeholder="Your full name">
+        </label>
+        <label>Email address
+          <input name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@example.com">
+        </label>
+        <label>Phone number
+          <input name="phone" type="tel" autocomplete="tel" required maxlength="40" placeholder="Your phone number">
+        </label>
+        <div class="checkout-summary">
+          <div class="total-line"><span>Order total</span><strong id="checkoutTotal">$0.00</strong></div>
+          <p class="muted small" id="checkoutItemCount"></p>
+        </div>
+        
+<label class="checkbox-row">
+  <input
+    type="checkbox"
+    id="confirmDetails"
+    name="confirmDetails"
+    required
+  >
+  <span>
+    I confirm that my order details, sizes, names, and numbers are correct.
+  </span>
+</label>
+
+        <p class="form-error" id="checkoutError" role="alert"></p>
+        <button class="btn btn-primary full-width" id="placeOrderButton" type="submit">Place order & continue to payment</button>
+      </form>
+    </div>
+  </section>
+
+  <script type="module" src="js/store.js"></script>
+</body>
+</html>
